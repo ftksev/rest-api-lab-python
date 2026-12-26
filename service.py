@@ -2,7 +2,6 @@ from typing import Any
 
 
 class BusinessError(Exception):
-    """Бизнес-ошибка: код для API и HTTP-статус."""
 
     def __init__(self, code: str, status: int):
         self.code = code
@@ -11,7 +10,6 @@ class BusinessError(Exception):
 
 
 class ReservationService:
-    """Хранит состояние в памяти и применяет правила варианта 1."""
 
     def __init__(self, config: dict[str, Any]):
         self.initial_stock: dict[str, int] = dict(config["stock"])
