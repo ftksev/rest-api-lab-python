@@ -1,5 +1,6 @@
 from typing import Any
 
+
 class BusinessError(Exception):
 
     def __init__(self, code: str, status: int):
