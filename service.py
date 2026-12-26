@@ -2,6 +2,7 @@ from typing import Any
 
 
 class BusinessError(Exception):
+    """Бизнес-ошибка: код для API и HTTP-статус."""
 
     def __init__(self, code: str, status: int):
         self.code = code
@@ -10,6 +11,7 @@ class BusinessError(Exception):
 
 
 class ReservationService:
+    """Хранит состояние в памяти и применяет правила варианта 1."""
 
     def __init__(self, config: dict[str, Any]):
         self.initial_stock: dict[str, int] = dict(config["stock"])
@@ -26,7 +28,7 @@ class ReservationService:
         if quantity < 1:
             raise BusinessError("invalid_quantity", 422)
         if self.stock[sku] < quantity:
-            raise BusinessError("insufficient_stock", 400)
+            raise BusinessError("insufficient_stock", 409)
 
         self.stock[sku] -= quantity
         self.active_ids.add(res_id)
